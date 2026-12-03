@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tracto Diesel San Sebastián | Especialistas en Transporte Pesado</title>
+    <meta
+      name="description"
+      content="Mantenimiento integral, diagnóstico computarizado y refacciones para transporte pesado en Calpulalpan, Tlaxcala."
+    />
+    <meta property="og:title" content="Tracto Diesel San Sebastián" />
+    <meta
+      property="og:description"
+      content="Mantenimiento integral, diagnóstico computarizado y refacciones para transporte pesado en Calpulalpan, Tlaxcala."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: "#ffffff",
+              foreground: "#0f172a",
+              muted: "#f4f6f9",
+              "muted-foreground": "#475569",
+              border: "#e2e8f0",
+              card: "#ffffff",
+              "primary-foreground": "#ffffff",
+              "brand-red": "#d92626",
+              "brand-blue": "#1e40af",
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              display: ["Oswald", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, #1e40af, #d92626);
+        z-index: 60;
+      }
+      .glass-header {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+      }
+      .part-img-enhanced {
+        background-color: #ffffff;
+        object-fit: contain;
+        padding: 1rem;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-background text-foreground antialiased selection:bg-brand-red selection:text-primary-foreground font-sans">
+    <div id="scroll-progress"></div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-header border-b border-border">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex justify-between items-center h-20">
+          <a href="#inicio" class="flex items-center gap-3">
+            <!-- Badge SVG -->
+            <div class="w-11 h-11 rounded-full bg-slate-900 border-2 border-brand-red flex items-center justify-center shadow-sm shrink-0">
+              <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none">
+                <circle cx="32" cy="32" r="28" stroke="#1e40af" stroke-width="3" />
+                <path d="M18 44L46 20M22 18L42 46" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                <circle cx="32" cy="32" r="9" fill="#d92626" />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <span class="font-display font-bold text-lg tracking-wider text-foreground block">
+                TRACTO DIESEL <span class="text-brand-red">SAN SEBASTIÁN</span>
+              </span>
+              <span class="text-[10px] tracking-[0.2em] text-muted-foreground uppercase block">
+                Calpulalpan, Tlax.
+              </span>
+            </div>
+          </a>
+
+          <nav id="desktop-nav" class="hidden md:flex items-center space-x-7"></nav>
+
+          <div class="md:hidden flex items-center gap-2">
+            <button
+              id="audio-btn-mobile"
+              type="button"
+              aria-label="Activar sonido"
+              class="border border-border bg-muted text-foreground px-3 py-2 rounded-full text-xs flex items-center gap-1.5 cursor-pointer"
+            >
+              <span id="audio-dot-mobile" class="w-2 h-2 rounded-full bg-brand-red"></span>
+              <span id="audio-label-mobile" class="font-display text-[10px] uppercase">Off</span>
+            </button>
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              aria-label="Abrir menú"
+              class="text-foreground p-2 font-display text-xs uppercase tracking-wider border border-border rounded-lg"
+            >
+              Menú
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden bg-background border-b border-border px-6 pt-2 pb-6 space-y-4"></div>
+    </header>
+
+    <main id="app-root">
+      <!-- Hero / Inicio -->
+      <section id="inicio" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 w-full">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-7">
+              <p class="hero-stagger inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.25em] text-muted-foreground">
+                <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+                Ingeniería Diésel Pesada • Calpulalpan, Tlax.
+              </p>
+              <h1 class="hero-stagger font-display font-bold text-4xl sm:text-6xl lg:text-[4.2rem] uppercase leading-[1.06] tracking-tight text-foreground">
+                Potencia y <br />
+                <span class="text-brand-blue">precisión mecánica</span> <br />
+                para tu flotilla.
+              </h1>
+              <p class="hero-stagger text-muted-foreground text-base sm:text-lg max-w-xl leading-relaxed">
+                Mantenimiento integral, diagnóstico computarizado y suministro de refacciones de
+                equipo pesado. Mantenemos tus tractocamiones trabajando al máximo rendimiento.
+              </p>
+              <div class="hero-stagger flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href="#instalaciones"
+                  class="sound-trigger bg-brand-red hover:opacity-90 text-primary-foreground font-display font-bold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all duration-300 shadow-sm"
+                >
+                  Ver Instalaciones
+                </a>
+                <a
+                  href="#servicios"
+                  class="sound-trigger border border-border hover:border-foreground text-foreground font-display font-semibold text-xs uppercase tracking-widest px-8 py-4 rounded-full transition-all duration-300"
+                >
+                  Explorar Especialidades
+                </a>
+              </div>
+              <div class="hero-stagger grid grid-cols-3 gap-6 pt-8 border-t border-border max-w-lg">
+                <div>
+                  <div class="font-display font-bold text-2xl sm:text-3xl">
+                    <span class="counter" data-target="15">0</span>+
+                  </div>
+                  <div class="text-[11px] text-muted-foreground uppercase tracking-wider mt-1">
+                    Años de Experiencia
+                  </div>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-2xl sm:text-3xl">
+                    <span class="counter" data-target="1200">0</span>+
+                  </div>
+                  <div class="text-[11px] text-muted-foreground uppercase tracking-wider mt-1">
+                    Unidades Atendidas
+                  </div>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-2xl sm:text-3xl text-brand-red">24/7</div>
+                  <div class="text-[11px] text-muted-foreground uppercase tracking-wider mt-1">
+                    Soporte en Ruta
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Emblema SVG animado -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+              <div id="hero-logo-parallax" class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+                <svg viewBox="0 0 320 320" class="w-full h-full drop-shadow-md">
+                  <circle cx="160" cy="160" r="146" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+                  <circle cx="160" cy="160" r="132" fill="none" stroke="#1e40af" stroke-width="8" stroke-dasharray="18 8" />
+                  <circle cx="160" cy="160" r="112" fill="#0f172a" />
+                  <!-- Llave izquierda -->
+                  <g id="wrench-left">
+                    <path
+                      d="M95 225 L210 110 C215 95, 232 90, 242 100 L228 114 L236 122 L250 108 C260 118, 255 135, 240 140 L125 255 C115 262, 98 258, 92 248 C86 238, 88 230, 95 225 Z"
+                      fill="#cbd5e1"
+                    />
+                  </g>
+                  <!-- Llave derecha -->
+                  <g id="wrench-right">
+                    <path
+                      d="M225 225 L110 110 C105 95, 88 90, 78 100 L92 114 L84 122 L70 108 C60 118, 65 135, 80 140 L195 255 C205 262, 222 258, 228 248 C234 238, 232 230, 225 225 Z"
+                      fill="#94a3b8"
+                    />
+                  </g>
+                  <circle cx="160" cy="160" r="54" fill="#d92626" stroke="#ffffff" stroke-width="4" />
+                  <text x="160" y="155" text-anchor="middle" fill="#ffffff" font-family="Oswald, sans-serif" font-weight="700" font-size="22" letter-spacing="2">
+                    TRACTO
+                  </text>
+                  <text x="160" y="177" text-anchor="middle" fill="#ffffff" font-family="Oswald, sans-serif" font-weight="600" font-size="14" letter-spacing="3">
+                    DIESEL
+                  </text>
+                  <text x="160" y="242" text-anchor="middle" fill="#ffffff" font-family="Oswald, sans-serif" font-weight="600" font-size="11" letter-spacing="3">
+                    SAN SEBASTIÁN
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Marcas -->
+      <section class="py-10 border-y border-border bg-muted overflow-hidden">
+        <div id="brands-container" class="marquee-scroll max-w-6xl mx-auto px-6 flex flex-wrap justify-between items-center gap-6 opacity-75 hover:opacity-100 transition-opacity"></div>
+      </section>
+
+      <!-- Instalaciones -->
+      <section id="instalaciones" class="py-24 bg-background border-b border-border">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="mb-12 reveal-facility-header">
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-foreground">
+              Conoce Tracto Diesel San Sebastián
+            </h2>
+            <p class="text-muted-foreground text-sm max-w-2xl mt-3 leading-relaxed">
+              Instalaciones en Calpulalpan: bahías de servicio, tracto lavado ecológico,
+              refaccionaria, restaurante Jade, regaderas y acceso carretero.
+            </p>
+          </div>
+          <div id="facility-grid" class="facility-grid grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- Video -->
+      <section id="video" class="py-24 bg-background border-b border-border">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="mb-10 reveal-video-header flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-foreground">
+                Nuestro <span class="text-brand-red">taller</span> en video
+              </h2>
+              <p class="text-muted-foreground text-sm max-w-2xl mt-3 leading-relaxed">
+                Recorrido de un minuto por las instalaciones de Tracto Diesel San Sebastián en
+                Calpulalpan: bahías de servicio, lavado ecológico y refaccionaria.
+              </p>
+            </div>
+            <span class="text-[11px] uppercase tracking-widest text-muted-foreground shrink-0">
+              Duración 1:06
+            </span>
+          </div>
+
+          <div class="video-showcase-box rounded-2xl overflow-hidden border border-border bg-muted shadow-sm">
+            <!-- Asegúrate de subir tracto_video.mp4 y tracto_video_poster.jpg en la carpeta assets/ -->
+            <video
+              class="w-full aspect-video object-cover bg-black"
+              src="assets/tracto_video.mp4"
+              poster="assets/tracto_video_poster.jpg"
+              controls
+              playsinline
+              preload="metadata"
+            >
+              Tu navegador no puede reproducir el video.
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <!-- Servicios -->
+      <section id="servicios" class="py-24 bg-background">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="mb-14 reveal-header">
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-foreground">
+              Especialidades Técnicas
+            </h2>
+            <p class="text-muted-foreground text-sm max-w-2xl mt-3 leading-relaxed">
+              Soluciones integrales diseñadas para maximizar la disponibilidad operativa de cada
+              unidad en carretera.
+            </p>
+          </div>
+          <div id="services-grid" class="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- Productos y Refacciones -->
+      <section id="productos" class="py-24 border-t border-border bg-muted">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="reveal-products-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-foreground">
+              Productos y Refacciones
+            </h2>
+            <div id="filter-buttons" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="products-grid" class="products-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- Calidad -->
+      <section id="calidad" class="py-24 border-t border-border bg-background">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6 reveal-quality-left">
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-foreground leading-tight">
+              Calidad de Mantenimiento sin Margen de Error
+            </h2>
+            <p class="text-muted-foreground text-sm leading-relaxed">
+              Cada unidad que ingresa a nuestras bahías pasa por un protocolo estricto de
+              verificación técnica, asegurando que regrese a carretera con confiabilidad total y
+              garantía por escrito.
+            </p>
+            <div id="quality-metrics" class="space-y-5 pt-2"></div>
+          </div>
+          <div id="quality-steps" class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5 quality-steps-grid"></div>
+        </div>
+      </section>
+
+      <!-- Galería -->
+      <section id="galeria" class="py-24 border-t border-border bg-muted">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="mb-12 reveal-gallery-header">
+            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-foreground">
+              Instalaciones y Trabajo en Taller
+            </h2>
+          </div>
+          <div id="gallery-grid" class="gallery-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- Ubicación -->
+      <section id="ubicacion" class="py-24 border-t border-border bg-background">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="reveal-banner bg-muted border border-border rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
+            <div class="space-y-3 max-w-xl">
+              <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase text-foreground">
+                Tracto Diesel San Sebastián
+              </h2>
+              <p class="text-muted-foreground text-sm leading-relaxed">
+                Ubicados en un punto clave del corredor logístico del altiplano central para
+                brindar soporte inmediato al transporte de carga nacional.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full lg:w-auto">
+              <div class="bg-card border border-border p-5 rounded-2xl">
+                <div class="flex items-center gap-2 text-brand-red mb-2">
+                  <span class="font-display text-xs uppercase tracking-widest font-bold text-foreground">
+                    📍 Sede Principal
+                  </span>
+                </div>
+                <p class="text-xs text-muted-foreground">
+                  Calpulalpan, Tlaxcala • Km 62.5 (junto a gasolinera, antes del Hospital General)
+                </p>
+              </div>
+              <div class="bg-card border border-border p-5 rounded-2xl">
+                <div class="flex items-center gap-2 text-brand-blue mb-2">
+                  <span class="font-display text-xs uppercase tracking-widest font-bold text-foreground">
+                    🕒 Operación
+                  </span>
+                </div>
+                <p class="text-xs text-muted-foreground">
+                  Lun - Sáb: 8:00 AM - 6:00 PM | Rescate 24/7
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-border py-10 bg-muted text-xs text-muted-foreground">
+      <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <span>&copy; 2026 Tracto Diesel San Sebastián. Calpulalpan, Tlax.</span>
+        <div id="footer-nav" class="flex flex-wrap justify-center gap-6"></div>
+      </div>
+    </footer>
+
+    <script>
+      // ==========================================
+      // 1. SISTEMA DE AUDIO MECÁNICO (WEB AUDIO)
+      // ==========================================
+      const tractoAudio = (() => {
+        let enabled = false;
+        let ctx = null;
+        let lastScrollTime = 0;
+
+        function getCtx() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === "suspended") ctx.resume();
+          return ctx;
+        }
+
+        function playDrop(startFreq = 740, endFreq = 260, duration = 0.12) {
+          if (!enabled) return;
+          const ac = getCtx();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(startFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        }
+
+        function playHover() {
+          playDrop(520, 380, 0.06);
+        }
+
+        function handleScroll() {
+          if (!enabled) return;
+          const now = Date.now();
+          if (now - lastScrollTime > 180) {
+            lastScrollTime = now;
+            playDrop(420, 290, 0.05);
+          }
+        }
+
+        function toggle() {
+          enabled = !enabled;
+          if (enabled) playDrop(620, 880, 0.14);
+          return enabled;
+        }
+
+        return { toggle, playDrop, playHover, handleScroll };
+      })();
+
+      // ==========================================
+      // 2. DATOS DEL SITIO (REEMPLAZA RUTAS DE IMAGEN)
+      // ==========================================
+      const NAV_LINKS = [
+        { href: "#inicio", label: "Inicio" },
+        { href: "#instalaciones", label: "Instalaciones" },
+        { href: "#video", label: "Video" },
+        { href: "#servicios", label: "Servicios" },
+        { href: "#productos", label: "Refacciones" },
+        { href: "#calidad", label: "Calidad" },
+        { href: "#galeria", label: "Taller" },
+      ];
+
+      const BRANDS = ["KENWORTH", "FREIGHTLINER", "INTERNATIONAL", "VOLVO", "CUMMINS", "DETROIT DIESEL"];
+
+      const FACILITY_PHOTOS = [
+        {
+          num: "01",
+          title: "Bahías de Servicio Pesado",
+          description: "Bahías techadas diseñadas para tractocamiones y cajas completas con acceso directo.",
+          image: "assets/instalaciones-1.jpg",
+          accent: "red",
+        },
+        {
+          num: "02",
+          title: "Tracto Lavado Ecológico",
+          description: "Sistema de lavado de alta presión con tratamiento y cuidado ambiental.",
+          image: "assets/instalaciones-2.jpg",
+          accent: "blue",
+        },
+        {
+          num: "03",
+          title: "Refaccionaria Especializada",
+          description: "Inventario inmediato de componentes neumáticos, frenos ABS, turbo y motor.",
+          image: "assets/instalaciones-3.jpg",
+          accent: "blue",
+        },
+        {
+          num: "04",
+          title: "Restaurante Jade y Regaderas",
+          description: "Área de descanso y alimentación para operadores en ruta sobre carretera.",
+          image: "assets/instalaciones-4.jpg",
+          accent: "red",
+        },
+      ];
+
+      const SERVICES = [
+        {
+          tag: "Diagnóstico",
+          title: "Escaneo Computarizado",
+          description: "Lectura de códigos de falla, sensores y calibración de módulos electrónicos.",
+          image: "assets/servicio-1.jpg",
+          bullets: ["Diagnóstico multimodal", "Revisión de sensores y arneses", "Pruebas de rendimiento"],
+        },
+        {
+          tag: "Seguridad",
+          title: "Sistema de Frenos ABS y Aire",
+          description: "Mantenimiento preventivo y correctivo a válvulas moduladoras, cámaras y balatas.",
+          image: "assets/servicio-2.jpg",
+          bullets: ["Válvulas ABS y ECU", "Detección de fugas neumáticas", "Ajuste y calibración"],
+        },
+        {
+          tag: "Tren Motriz",
+          title: "Motor, Turbo y Enfriamiento",
+          description: "Atención especializada en sobrealimentación, soportes de carga y control térmico.",
+          image: "assets/servicio-3.jpg",
+          bullets: ["Turbocargadores diésel", "Soportes de motor reforzados", "Sistema de enfriamiento"],
+        },
+      ];
+
+      const FILTER_OPTIONS = [
+        { id: "todos", label: "Todos (7)" },
+        { id: "frenos", label: "Frenos ABS" },
+        { id: "soportes", label: "Soportes de Motor" },
+        { id: "motor", label: "Turbo y Enfriamiento" },
+      ];
+
+      const PRODUCTS = [
+        {
+          category: "frenos",
+          eyebrow: "Frenos ABS",
+          title: "Válvula Moduladora ABS",
+          description: "Control neumático preciso para evitar bloqueo de ruedas en frenado de emergencia.",
+          badge: "OEM / Heavy Duty",
+          image: "assets/producto-1.jpg",
+        },
+        {
+          category: "frenos",
+          eyebrow: "Frenos ABS",
+          title: "Módulo Electrónico ECU ABS",
+          description: "Unidad de control electrónico para sistemas antibloqueo de tractocamión y remolque.",
+          badge: "Verificado",
+          image: "assets/producto-2.jpg",
+        },
+        {
+          category: "motor",
+          eyebrow: "Turbo y Enfriamiento",
+          title: "Turbocargador de Alto Flujo",
+          description: "Maximiza la presión de admisión y eficiencia de combustible en ruta.",
+          badge: "Alta resistencia",
+          image: "assets/producto-3.jpg",
+        },
+        {
+          category: "soportes",
+          eyebrow: "Soportes de Motor",
+          title: "Soporte Delantero de Motor",
+          description: "Elastómero de alta densidad para absorber vibración bajo torque extremo.",
+          badge: "Heavy Duty",
+          image: "assets/producto-4.jpg",
+        },
+        {
+          category: "soportes",
+          eyebrow: "Soportes de Motor",
+          title: "Soporte Trasero de Transmisión",
+          description: "Estabilidad estructural para tren motriz en condiciones de carga máxima.",
+          badge: "OEM / Reemplazo",
+          image: "assets/producto-5.jpg",
+        },
+        {
+          category: "soportes",
+          eyebrow: "Soportes de Motor",
+          title: "Kit de Bujes y Montaje",
+          description: "Conjunto de fijación reforzada para cabina y bastidor.",
+          badge: "Disponible",
+          image: "assets/producto-6.jpg",
+        },
+        {
+          category: "motor",
+          eyebrow: "Turbo y Enfriamiento",
+          title: "Depósito de Refrigerante",
+          description: "Tanque de expansión resistente a alta presión y temperatura continua.",
+          badge: "Verificado",
+          image: "assets/producto-7.jpg",
+        },
+      ];
+
+      const QUALITY_METRICS = [
+        { label: "Diagnóstico Técnico Preciso", value: "98%", width: "98%" },
+        { label: "Disponibilidad de Refacciones", value: "94%", width: "94%" },
+        { label: "Entrega en Tiempo Acordado", value: "96%", width: "96%" },
+      ];
+
+      const QUALITY_STEPS = [
+        { num: "01", title: "Recepción y Escaneo", description: "Inspección inicial y lectura electrónica de fallas." },
+        { num: "02", title: "Cotización Transparente", description: "Desglose claro de refacciones y mano de obra." },
+        { num: "03", title: "Reparación Certificada", description: "Intervención con herramienta especializada diésel." },
+        { num: "04", title: "Control de Calidad", description: "Prueba operativa antes de liberar la unidad." },
+      ];
+
+      const GALLERY = [
+        { tag: "Taller", title: "Mantenimiento Preventivo", image: "assets/galeria-1.jpg" },
+        { tag: "Diagnóstico", title: "Laboratorio Electrónico", image: "assets/galeria-2.jpg" },
+        { tag: "Corredor Vial", title: "Atención a Flotillas", image: "assets/galeria-3.jpg" },
+      ];
+
+      // ==========================================
+      // 3. RENDERIZADO DE COMPONENTES
+      // ==========================================
+      const desktopNav = document.getElementById("desktop-nav");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const footerNav = document.getElementById("footer-nav");
+
+      NAV_LINKS.forEach((link) => {
+        desktopNav.innerHTML += `<a href="${link.href}" class="text-xs font-medium uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors">${link.label}</a>`;
+        mobileMenu.innerHTML += `<a href="${link.href}" class="block text-sm font-medium text-foreground">${link.label}</a>`;
+        footerNav.innerHTML += `<a href="${link.href}" class="hover:text-foreground transition-colors">${link.label}</a>`;
+      });
+
+      // Botón de sonido en escritorio
+      desktopNav.innerHTML += `
+        <button
+          id="audio-btn-desktop"
+          type="button"
+          title="Activar efectos de sonido mecánicos"
+          class="inline-flex items-center gap-2 border border-border hover:border-brand-red bg-muted text-foreground font-display text-[11px] uppercase tracking-widest px-4 py-2 rounded-full transition-all duration-300 cursor-pointer"
+        >
+          <span id="audio-dot-desktop" class="w-2 h-2 rounded-full bg-brand-red"></span>
+          <span id="audio-label-desktop">Sonido: Off</span>
+        </button>
+      `;
+
+      mobileMenu.innerHTML += `<a href="#ubicacion" class="block text-sm font-medium text-foreground">Ubicación</a>`;
+
+      function updateAudioUI(isOn) {
+        document.getElementById("audio-label-desktop").textContent = isOn ? "Sonido: On" : "Sonido: Off";
+        document.getElementById("audio-dot-desktop").className = `w-2 h-2 rounded-full ${isOn ? "bg-brand-blue" : "bg-brand-red"}`;
+        document.getElementById("audio-label-mobile").textContent = isOn ? "On" : "Off";
+        document.getElementById("audio-dot-mobile").className = `w-2 h-2 rounded-full ${isOn ? "bg-brand-blue" : "bg-brand-red"}`;
+      }
+
+      document.getElementById("audio-btn-desktop").addEventListener("click", () => {
+        updateAudioUI(tractoAudio.toggle());
+      });
+      document.getElementById("audio-btn-mobile").addEventListener("click", () => {
+        updateAudioUI(tractoAudio.toggle());
+      });
+
+      document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      mobileMenu.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      document.getElementById("brands-container").innerHTML = BRANDS.map(
+        (b) => `<span class="font-display font-bold text-xl tracking-widest text-muted-foreground">${b}</span>`
+      ).join("");
+
+      document.getElementById("facility-grid").innerHTML = FACILITY_PHOTOS.map(
+        (item) => `
+          <article class="facility-card bg-muted border border-border hover:border-brand-blue/50 rounded-2xl overflow-hidden flex flex-col transition-colors duration-300">
+            <div class="aspect-video w-full overflow-hidden bg-slate-200">
+              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <span class="font-display font-bold text-lg ${item.accent === "red" ? "text-brand-red" : "text-brand-blue"}">${item.num}</span>
+              <h3 class="font-display font-bold text-base uppercase text-foreground mt-1 mb-2">${item.title}</h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">${item.description}</p>
+            </div>
+          </article>
+        `
+      ).join("");
+
+      document.getElementById("services-grid").innerHTML = SERVICES.map(
+        (s) => `
+          <article class="service-card bg-card border border-border hover:border-brand-blue/50 p-6 rounded-2xl flex flex-col justify-between shadow-sm transition-colors duration-300">
+            <div>
+              <div class="h-40 w-full rounded-xl overflow-hidden mb-5 bg-muted">
+                <img src="${s.image}" alt="${s.title}" class="w-full h-full object-cover" />
+              </div>
+              <span class="text-[10px] font-display uppercase tracking-widest text-muted-foreground">${s.tag}</span>
+              <h3 class="font-display font-bold text-lg uppercase mt-1 mb-2 text-foreground">${s.title}</h3>
+              <p class="text-muted-foreground text-sm leading-relaxed mb-4">${s.description}</p>
+            </div>
+            <ul class="text-xs text-muted-foreground space-y-1.5 pt-4 border-t border-border">
+              ${s.bullets.map((b) => `<li class="flex items-center gap-2"><span class="text-brand-red font-bold">✓</span><span>${b}</span></li>`).join("")}
+            </ul>
+          </article>
+        `
+      ).join("");
+
+      let activeFilter = "todos";
+      const filterButtonsEl = document.getElementById("filter-buttons");
+      const productsGridEl = document.getElementById("products-grid");
+
+      function renderProducts() {
+        filterButtonsEl.innerHTML = FILTER_OPTIONS.map(
+          (f) => `
+            <button
+              type="button"
+              data-filter="${f.id}"
+              class="filter-btn font-display text-xs uppercase tracking-widest px-5 py-2.5 rounded-full transition-colors cursor-pointer ${
+                activeFilter === f.id
+                  ? "bg-brand-red text-primary-foreground"
+                  : "bg-card border border-border text-foreground hover:border-foreground"
+              }"
+            >
+              ${f.label}
+            </button>
+          `
+        ).join("");
+
+        const items =
+          activeFilter === "todos"
+            ? PRODUCTS
+            : PRODUCTS.filter((p) => p.category === activeFilter);
+
+        productsGridEl.innerHTML = items
+          .map(
+            (p) => `
+              <article class="product-card bg-card border border-border hover:border-brand-red/60 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-sm">
+                <div>
+                  <div class="h-44 overflow-hidden bg-white border-b border-border">
+                    <img src="${p.image}" alt="${p.title}" class="part-img-enhanced w-full h-full" />
+                  </div>
+                  <div class="p-5">
+                    <span class="text-[10px] uppercase tracking-widest text-brand-red font-semibold">${p.eyebrow}</span>
+                    <h3 class="font-display font-bold text-base uppercase text-foreground mt-1 mb-2">${p.title}</h3>
+                    <p class="text-xs text-muted-foreground leading-relaxed">${p.description}</p>
+                  </div>
+                </div>
+                <div class="px-5 py-3.5 border-t border-border flex items-center justify-between text-[11px] bg-muted/60">
+                  <span class="text-brand-blue font-medium">Disponible</span>
+                  <span class="font-display uppercase tracking-wider text-muted-foreground">${p.badge}</span>
+                </div>
+              </article>
+            `
+          )
+          .join("");
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeFilter = btn.getAttribute("data-filter");
+            tractoAudio.playDrop(740, 260, 0.13);
+            renderProducts();
+          });
+        });
+      }
+      renderProducts();
+
+      document.getElementById("quality-metrics").innerHTML = QUALITY_METRICS.map(
+        (m) => `
+          <div>
+            <div class="flex justify-between text-xs font-display uppercase tracking-wider mb-2">
+              <span class="text-foreground">${m.label}</span>
+              <span class="text-brand-red font-bold">${m.value}</span>
+            </div>
+            <div class="w-full h-1.5 bg-muted rounded-full overflow-hidden">
+              <div class="quality-bar h-full bg-brand-blue rounded-full" data-width="${m.width}" style="width: 0%"></div>
+            </div>
+          </div>
+        `
+      ).join("");
+
+      document.getElementById("quality-steps").innerHTML = QUALITY_STEPS.map(
+        (st) => `
+          <div class="quality-step bg-muted border border-border p-6 rounded-2xl">
+            <span class="font-display font-bold text-2xl text-brand-red block mb-2">${st.num}</span>
+            <h3 class="font-display font-bold text-sm uppercase text-foreground mb-1.5">${st.title}</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">${st.description}</p>
+          </div>
+        `
+      ).join("");
+
+      document.getElementById("gallery-grid").innerHTML = GALLERY.map(
+        (g) => `
+          <figure class="gallery-item bg-card rounded-2xl overflow-hidden border border-border shadow-sm">
+            <div class="h-56 overflow-hidden">
+              <img src="${g.image}" alt="${g.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+            <figcaption class="p-4">
+              <span class="text-[10px] font-display uppercase tracking-widest text-brand-red">${g.tag}</span>
+              <p class="font-display text-base uppercase tracking-wider text-foreground">${g.title}</p>
+            </figcaption>
+          </figure>
+        `
+      ).join("");
+
+      // ==========================================
+      // 4. ANIMACIONES GSAP Y EVENTOS DE SONIDO
+      // ==========================================
+      gsap.registerPlugin(ScrollTrigger);
+      window.addEventListener("scroll", tractoAudio.handleScroll, { passive: true });
+
+      gsap.to("#scroll-progress", {
+        width: "100%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#app-root",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.2,
+        },
+      });
+
+      gsap.from(".hero-stagger", {
+        y: 35,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.14,
+        ease: "power3.out",
+      });
+
+      gsap.from("#hero-logo-parallax", {
+        scale: 0.88,
+        opacity: 0,
+        duration: 1.1,
+        ease: "power3.out",
+      });
+
+      gsap.from("#wrench-left", {
+        rotation: -18,
+        transformOrigin: "center center",
+        duration: 1.2,
+        ease: "back.out(1.7)",
+      });
+
+      gsap.from("#wrench-right", {
+        rotation: 18,
+        transformOrigin: "center center",
+        duration: 1.2,
+        ease: "back.out(1.7)",
+      });
+
+      gsap.to("#hero-logo-parallax", {
+        y: 90,
+        rotation: 4,
+        scale: 0.94,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#inicio",
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.8,
+        },
+      });
+
+      gsap.fromTo(
+        ".marquee-scroll",
+        { x: -35 },
+        {
+          x: 35,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".marquee-scroll",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1,
+          },
+        }
+      );
+
+      [
+        ".reveal-facility-header",
+        ".reveal-video-header",
+        ".reveal-header",
+        ".reveal-products-header",
+        ".reveal-gallery-header",
+      ].forEach((selector) => {
+        gsap.from(selector, {
+          y: 30,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power2.out",
+          scrollTrigger: { trigger: selector, start: "top 85%" },
+        });
+      });
+
+      gsap.from(".facility-card", {
+        y: 35,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "power2.out",
+        scrollTrigger: { trigger: ".facility-grid", start: "top 84%" },
+      });
+
+      gsap.from(".video-showcase-box", {
+        y: 40,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".video-showcase-box", start: "top 82%" },
+      });
+
+      gsap.from(".service-card", {
+        y: 45,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: "power2.out",
+        scrollTrigger: { trigger: ".services-grid", start: "top 82%" },
+      });
+
+      gsap.from(".product-card", {
+        y: 40,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power2.out",
+        scrollTrigger: { trigger: ".products-grid", start: "top 84%" },
+      });
+
+      gsap.from(".reveal-quality-left", {
+        x: -35,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: { trigger: "#calidad", start: "top 80%" },
+      });
+
+      gsap.from(".quality-step", {
+        y: 35,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "power2.out",
+        scrollTrigger: { trigger: ".quality-steps-grid", start: "top 82%" },
+      });
+
+      document.querySelectorAll(".quality-bar").forEach((bar) => {
+        const targetWidth = bar.getAttribute("data-width") || "100%";
+        gsap.fromTo(
+          bar,
+          { width: "0%" },
+          {
+            width: targetWidth,
+            duration: 1.4,
+            ease: "power3.out",
+            scrollTrigger: { trigger: "#calidad", start: "top 78%" },
+          }
+        );
+      });
+
+      gsap.from(".gallery-item", {
+        y: 50,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.14,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".gallery-grid", start: "top 82%" },
+      });
+
+      gsap.from(".reveal-banner", {
+        y: 40,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power2.out",
+        scrollTrigger: { trigger: "#ubicacion", start: "top 85%" },
+      });
+
+      document.querySelectorAll(".counter").forEach((counter) => {
+        const target = Number(counter.getAttribute("data-target") || "0");
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 2,
+          ease: "power2.out",
+          scrollTrigger: { trigger: counter, start: "top 90%", once: true },
+          onUpdate: () => {
+            counter.textContent = Math.floor(obj.val).toLocaleString("es-MX");
+          },
+        });
+      });
+
+      document
+        .querySelectorAll("a, button, .service-card, .product-card, .facility-card, .gallery-item, .sound-trigger")
+        .forEach((el) => {
+          el.addEventListener("mouseenter", () => tractoAudio.playHover());
+          el.addEventListener("pointerdown", () => tractoAudio.playDrop(740, 260, 0.13));
+        });
+    </script>
+  </body>
+</html>
